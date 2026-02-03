@@ -1,0 +1,57 @@
+# =============================================================================
+# CERBERUS Docker Compose
+# Orchestrates gateway with Redis dependency
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # Redis - Session and Rate Limit Store
+  redis:
+    image: redis:7-alpine
+    container_name: cerberus-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cerberus-network
+
+  # CERBERUS Gateway
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cerberus-gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - RUST_LOG=info
+      - PORT=8080
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - cerberus-network
+
+volumes:
+  redis_data:
+    driver: local
+
+networks:
+  cerberus-network:
+    driver: bridge
