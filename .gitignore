@@ -1,0 +1,49 @@
+# Build artifacts
+/target/
+debug/
+release/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Cargo lock for libraries (keep for binaries)
+# Cargo.lock
+
+# Backup files
+*.bak
+*.backup
+
+# Coverage
+tarpaulin-report.html
+coverage/
+
+# Benchmarks
+benches/target/
+
+# Documentation build
+/doc/
+
+# IDE specific
+*.iml
+.project
+.classpath
+
+# Redis dump
+dump.rdb
