@@ -69,7 +69,7 @@ graph LR
 - Redis 7.0+
 - WSL/Linux (recommended)
 
-### Installation
+### Installatio
 
 ```bash
 # Clone repository
